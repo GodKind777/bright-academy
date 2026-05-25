@@ -1,0 +1,250 @@
+{% extends 'academy/base.html' %}
+{% block title %}Bright Academy – Nurturing Curious Minds Since 1994{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding-top: 72px;
+    background: linear-gradient(160deg, #1E3A5F 0%, #2D5282 45%, #1E5F4E 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(217,119,6,0.18) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: 5%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(5,150,105,0.2) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+  /* decorative dots grid */
+  .hero-dots {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center; max-width: 1180px; margin: 0 auto;
+    padding: 4rem 5%; position: relative; z-index: 1;
+  }
+  .hero-pill { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(217,119,6,0.2); border:1px solid rgba(217,119,6,0.4); color:#FCD34D; padding:0.4rem 1rem; border-radius:50px; font-size:0.78rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.5rem; }
+  .hero h1 { font-family:'Lora',serif; font-size:clamp(2.6rem,5vw,4rem); font-weight:600; color:white; line-height:1.1; margin-bottom:1.5rem; }
+  .hero h1 em { font-style:italic; color:#FCD34D; }
+  .hero p { color:rgba(255,255,255,0.8); font-size:1.05rem; line-height:1.8; margin-bottom:2.5rem; max-width:480px; }
+  .hero-ctas { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:3rem; }
+  .hero-proof { display:flex; gap:2rem; flex-wrap:wrap; }
+  .proof-item { display:flex; align-items:center; gap:0.6rem; color:rgba(255,255,255,0.75); font-size:0.85rem; font-weight:700; }
+  .proof-dot { width:8px; height:8px; border-radius:50%; background:var(--amber); flex-shrink:0; }
+
+  /* Right panel — cards */
+  .hero-right { display:flex; flex-direction:column; gap:1.2rem; }
+  .hero-card {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 18px; padding: 1.5rem 1.8rem;
+    backdrop-filter: blur(8px);
+    transition: all 0.25s;
+  }
+  .hero-card:hover { background: rgba(255,255,255,0.15); transform: translateX(8px); }
+  .hc-header { display:flex; align-items:center; gap:0.8rem; margin-bottom:0.6rem; }
+  .hc-icon { font-size:1.5rem; }
+  .hc-title { color:white; font-weight:800; font-size:0.95rem; }
+  .hc-desc { color:rgba(255,255,255,0.7); font-size:0.82rem; line-height:1.6; }
+  .hc-tag { display:inline-block; background:rgba(217,119,6,0.25); color:#FCD34D; padding:0.25rem 0.7rem; border-radius:50px; font-size:0.7rem; font-weight:800; margin-top:0.7rem; }
+
+  /* STATS */
+  .stats-row { background:white; border-bottom:2px solid var(--border); }
+  .stats-inner { display:flex; justify-content:space-around; flex-wrap:wrap; }
+  .stat-item { text-align:center; padding:2rem 1.5rem; flex:1; border-right:1px solid var(--border); }
+  .stat-item:last-child { border-right:none; }
+  .stat-num { font-family:'Lora',serif; font-size:2.3rem; font-weight:600; color:var(--amber); display:block; }
+  .stat-label { font-size:0.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; font-weight:700; margin-top:0.2rem; }
+
+  /* HIGHLIGHTS */
+  .highlight-card { background:white; border-radius:18px; padding:2rem; border:2px solid var(--border); transition:all 0.25s; }
+  .highlight-card:hover { border-color:var(--amber); box-shadow:var(--shadow-lg); transform:translateY(-4px); }
+  .hi-icon { font-size:2.2rem; margin-bottom:1rem; display:block; }
+  .hi-title { font-weight:800; font-size:1rem; color:var(--navy); margin-bottom:0.5rem; }
+  .hi-desc { font-size:0.85rem; color:var(--muted); line-height:1.65; }
+
+  /* PROGRAMS PREVIEW */
+  .programs-section { background:white; }
+  .prog-preview { display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; }
+  .prog-card {
+    border-radius:16px; padding:1.5rem 1.2rem; text-align:center;
+    border:2px solid transparent; cursor:default;
+    transition:all 0.25s;
+  }
+  .prog-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+  .prog-icon { font-size:2.5rem; margin-bottom:0.8rem; display:block; }
+  .prog-level { font-weight:800; font-size:0.92rem; color:var(--navy); margin-bottom:0.3rem; }
+  .prog-age { font-size:0.78rem; color:var(--muted); font-weight:600; }
+
+  /* TESTIMONIALS */
+  .tcard { background:white; border-radius:18px; padding:2rem; border:2px solid var(--border); box-shadow:var(--shadow); }
+  .tcard-quote { font-size:2.5rem; color:var(--amber); line-height:1; margin-bottom:0.5rem; font-family:serif; }
+  .tcard-text { font-family:'Lora',serif; font-style:italic; font-size:0.95rem; color:var(--slate); line-height:1.75; margin-bottom:1.5rem; }
+  .tcard-footer { display:flex; align-items:center; gap:0.8rem; }
+  .tcard-avatar { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,var(--amber),var(--amber-dark)); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem; color:white; flex-shrink:0; }
+  .tcard-name { font-weight:800; font-size:0.9rem; color:var(--navy); }
+  .tcard-role { font-size:0.78rem; color:var(--muted); }
+
+  /* CTA */
+  .cta-section { background:linear-gradient(135deg,var(--amber-dark),var(--amber)); text-align:center; }
+  .cta-section .section-title { color:white; }
+  .cta-section p { color:rgba(255,255,255,0.85); font-size:1.05rem; margin-bottom:2.5rem; max-width:520px; margin-left:auto; margin-right:auto; }
+
+  @media(max-width:900px){ .hero-inner{ grid-template-columns:1fr; } .hero-right{ display:none; } .prog-preview{ grid-template-columns:repeat(2,1fr); } .stats-inner{ flex-direction:column; } .stat-item{ border-right:none; border-bottom:1px solid var(--border); } }
+  @media(max-width:640px){ .prog-preview{ grid-template-columns:1fr 1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-pill">⭐ IB World School · Boston, MA</div>
+      <h1>Where Every Child<br>Learns to <em>Shine</em></h1>
+      <p>From our youngest learners to university-bound students — Bright Academy gives every child the tools, confidence, and love of learning they need to thrive.</p>
+      <div class="hero-ctas">
+        <a href="/admissions/" class="btn btn-primary">Apply for 2025 →</a>
+        <a href="/courses/" class="btn" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);">Explore Programs</a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-item"><span class="proof-dot"></span> 95% University placement</div>
+        <div class="proof-item"><span class="proof-dot"></span> 30 years of excellence</div>
+        <div class="proof-item"><span class="proof-dot"></span> IB accredited</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hc-header"><span class="hc-icon">🎓</span><div class="hc-title">University Placement</div></div>
+        <div class="hc-desc">95% of our graduates are accepted into their first-choice universities — including Ivy League and Russell Group.</div>
+        <span class="hc-tag">Class of 2024 results</span>
+      </div>
+      <div class="hero-card">
+        <div class="hc-header"><span class="hc-icon">📅</span><div class="hc-title">Applications Open</div></div>
+        <div class="hc-desc">September 2025 intake now accepting enquiries. Limited places across all year groups.</div>
+        <span class="hc-tag">Apply before March 31</span>
+      </div>
+      <div class="hero-card">
+        <div class="hc-header"><span class="hc-icon">🌍</span><div class="hc-title">International Community</div></div>
+        <div class="hc-desc">Students from 42 nationalities, exchange programs in 18 countries, and a truly global outlook.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stats-inner">
+    {% for s in stats %}
+    <div class="stat-item">
+      <span class="stat-num">{{ s.num }}</span>
+      <div class="stat-label">{{ s.label }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- HIGHLIGHTS -->
+<section style="background:var(--cream);">
+  <div class="section-header center">
+    <span class="badge">🏫 What Sets Us Apart</span>
+    <h2 class="section-title">A Holistic Education for the Whole Child</h2>
+    <p class="section-sub">We go beyond academics — building the skills, character, and passions that prepare students for life.</p>
+  </div>
+  <div class="grid-3">
+    {% for h in highlights %}
+    <div class="highlight-card">
+      <span class="hi-icon">{{ h.icon }}</span>
+      <div class="hi-title">{{ h.title }}</div>
+      <p class="hi-desc">{{ h.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- PROGRAMS PREVIEW -->
+<section class="programs-section">
+  <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <span class="badge badge-green">📚 Academic Programs</span>
+      <h2 class="section-title">Programs for Every Stage</h2>
+    </div>
+    <a href="/courses/" class="btn btn-outline">View All Programs →</a>
+  </div>
+  <div class="prog-preview">
+    <div class="prog-card" style="background:#FEF3C7;border-color:#FCD34D;">
+      <span class="prog-icon">🌱</span>
+      <div class="prog-level">Early Years</div>
+      <div class="prog-age">Ages 3–5</div>
+    </div>
+    <div class="prog-card" style="background:#D1FAE5;border-color:#6EE7B7;">
+      <span class="prog-icon">📚</span>
+      <div class="prog-level">Primary School</div>
+      <div class="prog-age">Grades 1–6</div>
+    </div>
+    <div class="prog-card" style="background:#EDE9FE;border-color:#C4B5FD;">
+      <span class="prog-icon">🔭</span>
+      <div class="prog-level">Middle School</div>
+      <div class="prog-age">Grades 7–9</div>
+    </div>
+    <div class="prog-card" style="background:#FEE2E2;border-color:#FCA5A5;">
+      <span class="prog-icon">🎓</span>
+      <div class="prog-level">Secondary</div>
+      <div class="prog-age">Grades 10–12</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:var(--cream);">
+  <div class="section-header center">
+    <span class="badge">💬 Parent & Alumni Stories</span>
+    <h2 class="section-title">Voices from Our Community</h2>
+    <p class="section-sub">Real words from the families and students who call Bright Academy home.</p>
+  </div>
+  <div class="grid-3">
+    {% for t in testimonials %}
+    <div class="tcard">
+      <div class="tcard-quote">"</div>
+      <p class="tcard-text">{{ t.text }}</p>
+      <div class="tcard-footer">
+        <div class="tcard-avatar">{{ t.name.0 }}</div>
+        <div>
+          <div class="tcard-name">{{ t.name }}</div>
+          <div class="tcard-role">{{ t.role }}</div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <span class="badge" style="background:rgba(255,255,255,0.2);color:white;">🌟 Take the First Step</span>
+  <h2 class="section-title">Begin Your Bright Academy Journey</h2>
+  <p>Limited places available for September 2025. Submit an enquiry today and our admissions team will guide you through every step.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <a href="/admissions/" class="btn btn-white">Apply Now →</a>
+    <a href="/contact/" class="btn" style="background:rgba(255,255,255,0.2);color:white;border:2px solid rgba(255,255,255,0.4);">Contact Admissions</a>
+  </div>
+</section>
+
+{% endblock %}

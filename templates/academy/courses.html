@@ -1,0 +1,97 @@
+{% extends 'academy/base.html' %}
+{% block title %}Academic Programs – Bright Academy{% endblock %}
+
+{% block extra_head %}
+<style>
+  .page-hero { background:linear-gradient(160deg,#1E3A5F,#2D5282); padding:9rem 5% 5rem; text-align:center; }
+  .page-hero .section-title { color:white; }
+  .page-hero p { color:rgba(255,255,255,0.8); max-width:540px; margin:0 auto; }
+  .page-hero .badge { background:rgba(217,119,6,0.25); color:#FCD34D; border:1px solid rgba(217,119,6,0.4); }
+
+  .programs-list { padding:5rem 5%; }
+
+  .program-block {
+    background:white; border-radius:22px; padding:0;
+    border:2px solid var(--border); margin-bottom:2rem;
+    overflow:hidden; transition:box-shadow 0.25s;
+  }
+  .program-block:hover { box-shadow:var(--shadow-lg); }
+
+  .prog-header {
+    display:flex; align-items:center; gap:1.5rem;
+    padding:1.8rem 2.5rem;
+  }
+  .prog-level-icon { font-size:2.8rem; flex-shrink:0; }
+  .prog-meta { flex:1; }
+  .prog-level-name { font-family:'Lora',serif; font-size:1.6rem; font-weight:600; color:var(--navy); margin-bottom:0.2rem; }
+  .prog-age-badge { display:inline-block; padding:0.25rem 0.8rem; border-radius:50px; font-size:0.75rem; font-weight:800; }
+  .prog-desc { color:var(--muted); font-size:0.9rem; margin-top:0.5rem; max-width:600px; line-height:1.65; }
+  .prog-apply-btn { flex-shrink:0; }
+
+  .prog-body { border-top:2px solid var(--border); padding:2rem 2.5rem; display:grid; grid-template-columns:1fr 1fr 200px; gap:2rem; align-items:start; }
+  .subjects-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; }
+  .subject-tag { display:flex; align-items:center; gap:0.5rem; font-size:0.83rem; font-weight:700; color:var(--slate); padding:0.5rem 0.7rem; background:var(--cream); border-radius:8px; }
+  .subject-tag::before { content:'✦'; font-size:0.65rem; flex-shrink:0; }
+  .prog-info-col h5 { font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:0.8rem; }
+  .info-pill { display:flex; align-items:center; gap:0.6rem; font-size:0.85rem; font-weight:600; color:var(--navy); margin-bottom:0.6rem; }
+
+  .apply-cta { background:linear-gradient(135deg,var(--amber),var(--amber-dark)); border-radius:16px; padding:3rem; text-align:center; color:white; margin-top:2rem; }
+  .apply-cta h3 { font-family:'Lora',serif; font-size:2rem; font-weight:600; margin-bottom:0.8rem; }
+  .apply-cta p { opacity:0.88; margin-bottom:1.8rem; font-size:0.95rem; }
+
+  @media(max-width:900px){ .prog-body{ grid-template-columns:1fr; } .prog-header{ flex-direction:column; align-items:flex-start; } .prog-apply-btn{ align-self:flex-start; } }
+  @media(max-width:640px){ .subjects-grid{ grid-template-columns:1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <span class="badge">📚 Academic Programs</span>
+  <h1 class="section-title" style="margin-bottom:1rem;">Programs & Curriculum</h1>
+  <p>From our Nursery through to IB Diploma, every program is designed to challenge, inspire, and celebrate each student's unique potential.</p>
+</div>
+
+<div class="programs-list">
+  {% for prog in programs %}
+  <div class="program-block">
+    <div class="prog-header" style="background:linear-gradient(135deg,{{ prog.color }}12,{{ prog.color }}06);">
+      <span class="prog-level-icon">{{ prog.icon }}</span>
+      <div class="prog-meta">
+        <div class="prog-level-name">{{ prog.level }}</div>
+        <span class="prog-age-badge" style="background:{{ prog.color }}22;color:{{ prog.color }};">{{ prog.age }}</span>
+        <p class="prog-desc">{{ prog.desc }}</p>
+      </div>
+      <div class="prog-apply-btn">
+        <a href="/admissions/" class="btn btn-primary">Enquire →</a>
+      </div>
+    </div>
+    <div class="prog-body">
+      <div>
+        <h5>Subjects &amp; Areas of Study</h5>
+        <div class="subjects-grid">
+          {% for subj in prog.subjects %}
+          <div class="subject-tag" style="--dot:{{ prog.color }};">{{ subj }}</div>
+          {% endfor %}
+        </div>
+      </div>
+      <div></div>
+      <div class="prog-info-col">
+        <h5>Schedule</h5>
+        <div class="info-pill">🕐 {{ prog.hours }}</div>
+        <h5 style="margin-top:1rem;">Class Size</h5>
+        <div class="info-pill">👥 {{ prog.class_size }}</div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="apply-cta">
+    <h3>Ready to Join Bright Academy?</h3>
+    <p>Our admissions team is happy to answer any questions and help you choose the right program for your child.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="/admissions/" class="btn btn-white">Start Application →</a>
+      <a href="/contact/" class="btn" style="background:rgba(255,255,255,0.2);color:white;border:2px solid rgba(255,255,255,0.4);">Ask a Question</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

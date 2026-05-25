@@ -1,0 +1,147 @@
+{% extends 'academy/base.html' %}
+{% block title %}Admissions Enquiry – Bright Academy{% endblock %}
+
+{% block extra_head %}
+<style>
+  .admissions-wrap { padding:8rem 5% 5rem; max-width:1140px; margin:0 auto; }
+  .admissions-grid { display:grid; grid-template-columns:1fr 360px; gap:3rem; align-items:start; }
+
+  .form-card { background:white; border-radius:22px; padding:2.5rem; box-shadow:var(--shadow-lg); border:2px solid var(--border); }
+  .form-card h1 { font-family:'Lora',serif; font-size:2rem; font-weight:600; color:var(--navy); margin-bottom:0.5rem; }
+  .form-card > p { color:var(--muted); font-size:0.92rem; margin-bottom:2rem; }
+
+  .section-divider { font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:var(--amber-dark); background:var(--amber-light); padding:0.4rem 1rem; border-radius:6px; margin:1.5rem 0 1.2rem; display:inline-block; }
+
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+
+  .submit-btn { width:100%; padding:1.1rem; background:var(--amber); color:white; border:none; border-radius:12px; font-family:'Nunito',sans-serif; font-size:1rem; font-weight:800; cursor:pointer; transition:all 0.22s; box-shadow:0 4px 14px rgba(217,119,6,0.3); margin-top:0.5rem; letter-spacing:0.02em; }
+  .submit-btn:hover { background:var(--amber-dark); transform:translateY(-2px); box-shadow:0 6px 20px rgba(217,119,6,0.4); }
+
+  /* sidebar */
+  .sidebar { display:flex; flex-direction:column; gap:1.5rem; position:sticky; top:90px; }
+  .scard { background:white; border-radius:18px; padding:1.8rem; border:2px solid var(--border); box-shadow:var(--shadow); }
+  .scard h3 { font-weight:800; font-size:0.95rem; color:var(--navy); margin-bottom:1.2rem; display:flex; align-items:center; gap:0.5rem; }
+
+  /* Steps */
+  .steps-list { display:flex; flex-direction:column; gap:0; }
+  .step-item { display:flex; gap:1rem; align-items:flex-start; padding:0.9rem 0; border-bottom:1px solid var(--border); position:relative; }
+  .step-item:last-child { border-bottom:none; }
+  .step-num { width:32px; height:32px; border-radius:50%; background:var(--amber); color:white; display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:800; flex-shrink:0; }
+  .step-title { font-weight:800; font-size:0.88rem; color:var(--navy); margin-bottom:0.2rem; }
+  .step-desc { font-size:0.8rem; color:var(--muted); line-height:1.5; }
+
+  .intake-badge { background:var(--amber-light); border:1px solid #FCD34D; border-radius:12px; padding:1.2rem; font-size:0.85rem; color:var(--amber-dark); line-height:1.6; }
+  .intake-badge strong { color:var(--amber-dark); font-weight:800; }
+  .intake-row { display:flex; justify-content:space-between; align-items:center; padding:0.5rem 0; border-bottom:1px solid rgba(217,119,6,0.2); font-size:0.85rem; }
+  .intake-row:last-child { border-bottom:none; }
+  .intake-status { font-size:0.72rem; font-weight:800; padding:0.2rem 0.6rem; border-radius:50px; }
+  .open { background:var(--green-light); color:var(--green); }
+  .limited { background:#FEF3C7; color:var(--amber-dark); }
+
+  @media(max-width:900px){ .admissions-grid{ grid-template-columns:1fr; } .sidebar{ position:static; } .form-row{ grid-template-columns:1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admissions-wrap">
+  <div style="margin-bottom:2.5rem;">
+    <span class="badge">🎓 Admissions 2025</span>
+    <h1 class="section-title">Apply to Bright Academy</h1>
+    <p class="section-sub">Complete the enquiry form and our admissions team will contact you within 2 business days to discuss next steps.</p>
+  </div>
+
+  <div class="admissions-grid">
+    <div class="form-card">
+      <h1>Admission Enquiry Form</h1>
+      <p>All fields marked are required. This is an enquiry — no commitment needed at this stage.</p>
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="section-divider">👤 Parent / Guardian Information</div>
+        <div class="form-group">
+          <label>Parent / Guardian Name</label>
+          {{ form.parent_name }}
+          {% if form.parent_name.errors %}<ul class="errorlist">{% for e in form.parent_name.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address</label>
+            {{ form.parent_email }}
+            {% if form.parent_email.errors %}<ul class="errorlist">{% for e in form.parent_email.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            {{ form.parent_phone }}
+            {% if form.parent_phone.errors %}<ul class="errorlist">{% for e in form.parent_phone.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        </div>
+
+        <div class="section-divider">🎒 Student Information</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Student's Full Name</label>
+            {{ form.student_name }}
+            {% if form.student_name.errors %}<ul class="errorlist">{% for e in form.student_name.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+          <div class="form-group">
+            <label>Student's Age</label>
+            {{ form.student_age }}
+            {% if form.student_age.errors %}<ul class="errorlist">{% for e in form.student_age.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Program of Interest</label>
+            {{ form.program }}
+            {% if form.program.errors %}<ul class="errorlist">{% for e in form.program.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+          <div class="form-group">
+            <label>Desired Start Term</label>
+            {{ form.start_term }}
+            {% if form.start_term.errors %}<ul class="errorlist">{% for e in form.start_term.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Additional Message <span style="color:var(--muted);font-weight:400;text-transform:none;">(optional)</span></label>
+          {{ form.message }}
+        </div>
+
+        <button type="submit" class="submit-btn">🌟 Submit Enquiry</button>
+      </form>
+    </div>
+
+    <div class="sidebar">
+      <div class="scard">
+        <h3>📋 Admissions Process</h3>
+        <div class="steps-list">
+          {% for step in steps %}
+          <div class="step-item">
+            <div class="step-num">{{ step.num }}</div>
+            <div>
+              <div class="step-title">{{ step.title }}</div>
+              <div class="step-desc">{{ step.desc }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="scard">
+        <h3>📅 Intake Availability</h3>
+        <div>
+          <div class="intake-row"><span style="font-weight:700;font-size:0.85rem;">September 2025</span><span class="intake-status open">Open</span></div>
+          <div class="intake-row"><span style="font-weight:700;font-size:0.85rem;">January 2026</span><span class="intake-status limited">Limited</span></div>
+          <div class="intake-row"><span style="font-weight:700;font-size:0.85rem;">September 2026</span><span class="intake-status open">Open</span></div>
+        </div>
+      </div>
+
+      <div class="intake-badge">
+        <strong>📞 Prefer to call?</strong><br>
+        Our admissions team is available Mon–Fri, 8 AM – 5 PM:<br><br>
+        <strong>(617) 555-0144</strong><br>
+        admissions@brightacademy.edu
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
